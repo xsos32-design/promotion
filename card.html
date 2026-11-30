@@ -273,7 +273,7 @@ body.r20ended.r20promo .wrap>*:not(#r20exp){opacity:.45;filter:grayscale(.6)}
 @media print{#r20exp{display:none!important}}
 </style><script id="r20-exp-js">(function(){
 'use strict';
-var END=new Date(2026,11,1,0,0,0); /* 2026/11/01 00:00 起視為 11 月活動結束 */
+var END=new Date(2026,11,9,0,0,0); /* 11 月酒類活動辦法延長到 12/8：2026/12/09 00:00 起視為結束 */
 var now=new Date();
 try{var m=/[?&]now=(\d{4})-(\d{2})-(\d{2})/.exec(location.search);if(m)now=new Date(+m[1],+m[2]-1,+m[3],12);}catch(e){}
 if(now<END)return;
@@ -282,7 +282,7 @@ var promo=/活動速查|促銷|折扣/.test(document.title)&&!/速讀檔案/.tes
 if(promo)b.classList.add('r20promo');
 var d=document.createElement('div');d.id='r20exp';d.setAttribute('role','status');
 d.innerHTML=promo?'<b>11 月活動已於 11/30 結束。</b>以下是 11 月的內容，僅供參考，不要再對客人報這些折扣；12 月活動辦法更新後會換上新內容。實際折抵以 POS 為準。'
- :'<b>11 月活動已於 11/30 結束，</b>商品卡上的 11 月折扣標示已先收起；12 月活動辦法更新後會再補上。實際折抵以 POS 為準。';
+ :'<b>11 月酒類活動辦法（延長到 12/8）已結束，</b>商品卡上的折扣標示已先收起；12 月活動辦法更新後會再補上。實際折抵以 POS 為準。';
 var host=document.querySelector('.wrap')||document.getElementById('main')||b;
 if(promo&&host.parentNode)host.insertBefore(d,host.firstChild);
 else{var main=document.getElementById('main');if(main)main.insertBefore(d,main.firstChild);else b.insertBefore(d,b.firstChild);}
