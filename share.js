@@ -10,7 +10,7 @@
 if(window.PSHARE) return;
 var INK='#18181B',INK2='#52525B',INK3='#A1A1AA',LINE='#E4E4E7',SURF2='#F4F4F5',ACC='#B45309',NEW='#16A34A',CHG='#EA580C',RED='#DC2626';
 var FS='"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif',FSER='"Noto Serif TC","Songti TC",serif',FMONO='"IBM Plex Mono",ui-monospace,monospace';
-var W=1080,P=48,MAXPX=16000000;
+var W=720,P=30,SC=2,PAGEH=1650,MAXPX=16000000;/* r379b：寬 720×2 倍＝1440px，字相對變大；太長自動分頁（每頁約 1440×3300），LINE 才不會壓糊 */
 var FOOT='實際折抵與贈品以 POS 與現場公告為準・小韋整理・僅供內部同仁參考，請勿外流';
 function rr(x,c,y,w,h,r){x.beginPath();x.moveTo(c+r,y);x.arcTo(c+w,y,c+w,y+h,r);x.arcTo(c+w,y+h,c,y+h,r);x.arcTo(c,y+h,c,y,r);x.arcTo(c,y,c+w,y,r);x.closePath();}
 function wrap(x,t,maxW){var out=[],line='',tk=String(t||'').match(/[A-Za-z0-9.'’&\-\/]+|\$[\d,]+|[\s\S]/g)||[];
@@ -24,8 +24,8 @@ function fontsReady(){return (document.fonts&&document.fonts.ready)?document.fon
 /* ---------- 畫圖：先空跑量高度，再依高度決定解析度（iPhone 畫布上限約 1,600 萬像素） ---------- */
 function paint(x,spec){
  x.textBaseline='alphabetic';var y=P,gw=W-P*2;
- x.fillStyle=INK3;x.font='500 20px '+FMONO;x.fillText(spec.kicker||'',P,y+20);y+=34;
- x.font='700 44px '+FSER;x.fillStyle=INK;wrap(x,spec.title,gw).forEach(function(L){x.fillText(L,P,y+44);y+=58;});
+ x.fillStyle=INK3;x.font='500 18px '+FMONO;x.fillText(spec.kicker||'',P,y+18);y+=30;
+ x.font='700 38px '+FSER;x.fillStyle=INK;wrap(x,spec.title,gw).forEach(function(L){x.fillText(L,P,y+40);y+=52;});
  if(spec.chips&&spec.chips.length){var cx=P;y+=6;spec.chips.forEach(function(c){x.font='600 21px '+FS;var w=Math.min(gw,x.measureText(c[0]).width+30);if(cx+w>P+gw){cx=P;y+=46;}
    rr(x,cx,y,w,38,19);x.fillStyle=c[2]||'#fff';x.fill();x.strokeStyle=c[1]||INK2;x.lineWidth=1.6;x.stroke();x.fillStyle=c[1]||INK2;x.fillText(c[0],cx+15,y+27);cx+=w+10;});y+=52;}
  if(spec.sub){x.font='400 23px '+FS;x.fillStyle=INK2;wrap(x,spec.sub,gw).forEach(function(L){x.fillText(L,P,y+26);y+=34;});y+=6;}
@@ -36,7 +36,7 @@ function paint(x,spec){
   if(b.note){y+=6;x.font='500 22px '+FS;var nl=wrap(x,b.note,gw-40),nh=nl.length*32+16;rr(x,P,y,gw,nh,10);x.fillStyle=b.nbg||'#FFF7ED';x.fill();
    x.fillStyle=b.nc||CHG;nl.forEach(function(L,k){x.fillText(L,P+20,y+31+k*32);});y+=nh+8;}
   if(b.rows&&b.rows.length){
-   var aw=0;x.font='700 25px '+FS;b.rows.forEach(function(r){if(r.a)aw=Math.max(aw,Math.min(300,x.measureText(r.a).width));});
+   var aw=0;x.font='700 25px '+FS;b.rows.forEach(function(r){if(r.a)aw=Math.max(aw,Math.min(210,x.measureText(r.a).width));});
    var th=b.rows.some(function(r){return r.im;})?84:0;var bx=(aw?P+28+aw+22:P+28)+th,bw=P+gw-22-bx;
    var lay=b.rows.map(function(r){x.font=(b.bold===false?'400 ':'600 ')+'25px '+FS;var bl=wrap(x,r.b,bw-(r.tags?r.tags.length*62:0));x.font='400 21px '+FS;var cl=r.c?wrap(x,r.c,bw):[];
      x.font='700 25px '+FS;var al=r.a?wrap(x,r.a,aw+2):[];return {al:al,bl:bl,cl:cl,h:Math.max(Math.max(al.length,bl.length,1)*36+(cl.length?cl.length*30+4:0)+22,th?92:0)};});
@@ -66,10 +66,15 @@ function paint(x,spec){
  });
  y+=16;x.strokeStyle=LINE;x.lineWidth=1;x.beginPath();x.moveTo(P,y+.5);x.lineTo(P+gw,y+.5);x.stroke();y+=8;
  x.fillStyle=INK3;x.font='400 19px '+FS;wrap(x,FOOT+'・製作 '+today(),gw).forEach(function(L){x.fillText(L,P,y+24);y+=28;});return y+P-10;}
-function draw(spec){
- var d=document.createElement('canvas');d.width=W;d.height=10;var h=Math.ceil(paint(d.getContext('2d'),spec));
- var sc=Math.min(2,Math.sqrt(MAXPX/(W*h)));var cv=document.createElement('canvas');cv.width=Math.floor(W*sc);cv.height=Math.floor(h*sc);
+function measure(spec){var d=document.createElement('canvas');d.width=W;d.height=10;return Math.ceil(paint(d.getContext('2d'),spec));}
+function render1(spec){var h=measure(spec);var sc=Math.min(SC,Math.sqrt(MAXPX/(W*h)));var cv=document.createElement('canvas');cv.width=Math.floor(W*sc);cv.height=Math.floor(h*sc);
  var x=cv.getContext('2d');x.scale(sc,sc);x.fillStyle='#fff';x.fillRect(0,0,W,h);paint(x,spec);return cv;}
+/* 依「組」分頁：每組從 gh 開始，一頁放到約 PAGEH 高就換頁 */
+function draw(spec){var groups=[],cur=null;(spec.blocks||[]).forEach(function(b){if(b.gh||!cur){cur=[];groups.push(cur);}cur.push(b);});
+ if(groups.length<=1||measure(spec)<=PAGEH)return [render1(spec)];
+ var pages=[],pg=[];groups.forEach(function(g){var test=pg.concat(g);if(pg.length&&measure(Object.assign({},spec,{blocks:test}))>PAGEH){pages.push(pg);pg=g.slice();}else pg=test;});
+ if(pg.length)pages.push(pg);
+ return pages.map(function(bl,i){return render1(Object.assign({},spec,{title:spec.title+'（'+(i+1)+'／'+pages.length+'）',blocks:bl,chips:i?[]:spec.chips}));});}
 /* ---------- 樣式、提示、備用的圖片視窗 ---------- */
 var css='#psh-ov{position:fixed;inset:0;z-index:2147483646;background:rgba(0,0,0,.72);display:none;overflow:auto;-webkit-overflow-scrolling:touch}'
 +'#psh-ov.on{display:block}#psh-ov .pb{max-width:760px;margin:14px auto 40px;background:#fff;color:#18181B;border-radius:14px;padding:12px 14px 16px;font:15px/1.6 "Noto Sans TC",sans-serif}'
@@ -91,17 +96,26 @@ var css='#psh-ov{position:fixed;inset:0;z-index:2147483646;background:rgba(0,0,0
 +'.psh-btn svg{width:14px;height:14px}.psh-btn:hover{opacity:1}@media print{.psh-btn,.psh-bar{display:none!important}}';
 var IC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16V5a1 1 0 0 1 1-1h11"/></svg>';
 function ensureCss(){if(document.getElementById('psh-css'))return;var s=document.createElement('style');s.id='psh-css';s.textContent=css;document.head.appendChild(s);}
-var lastCv=null,lastName='';
-function show(cv,name,hint){ensureCss();var ov=document.getElementById('psh-ov');
+var lastCv=null,lastName='';/* lastCv＝這次產生的所有頁 */
+function show(cvs,name,hint){ensureCss();if(!cvs.length)cvs=[cvs];var ov=document.getElementById('psh-ov');
  if(!ov){ov=document.createElement('div');ov.id='psh-ov';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');document.body.appendChild(ov);
   ov.addEventListener('click',function(e){if(e.target===ov||e.target.closest('.px'))ov.classList.remove('on');});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')ov.classList.remove('on');});}
- var fn=name+'.png',url=cv.toDataURL('image/png');/* data: 網址，站內浮水印腳本不會蓋章 */
- ov.innerHTML='<div class="pb"><div class="pbar"><b>'+esc(name)+'</b><button type="button" class="px" aria-label="關閉">✕</button></div>'
-  +'<p class="hint">'+esc(hint||'手機：長按圖片選「拷貝」或「加入照片」；電腦：在圖片上按右鍵「複製圖片」。')+'</p><img alt="'+esc(fn)+'" src="'+url+'">'
-  +'<div class="pa"><button type="button" class="s2 sh">分享／存到相簿</button><a class="s2" download="'+esc(fn)+'" href="'+url+'">下載</a></div></div>';
- cv.toBlob(function(b){var f=null;try{f=new File([b],fn,{type:'image/png'});}catch(e){}var sb=ov.querySelector('.sh');
-  if(!(f&&navigator.canShare&&navigator.canShare({files:[f]})))sb.style.display='none';else sb.addEventListener('click',function(){navigator.share({files:[f],title:fn}).catch(function(){});});},'image/png');
+ var n=cvs.length;
+ ov.innerHTML='<div class="pb"><div class="pbar"><b>'+esc(name)+(n>1?'（共 '+n+' 張）':'')+'</b><button type="button" class="px" aria-label="關閉">✕</button></div>'
+  +'<p class="hint">'+esc(hint||'手機：長按圖片選「拷貝」或「加入照片」；電腦：在圖片上按右鍵「複製圖片」。')+'</p>'
+  +(n>1?'<div class="pa"><button type="button" class="all">全部分享到 LINE（'+n+' 張）</button></div>':'')+'<div class="pl"></div></div>';
+ var files=[],pl=ov.querySelector('.pl');
+ cvs.forEach(function(cv,i){var fn=name+(n>1?'_'+(i+1):'')+'.png',url=cv.toDataURL('image/png');/* data: 網址，站內浮水印腳本不會蓋章 */
+  var fig=document.createElement('figure');fig.style.margin='12px 0 18px';
+  fig.innerHTML=(n>1?'<b style="display:block;margin:0 0 6px;color:#18181B">第 '+(i+1)+' 張</b>':'')+'<img alt="'+esc(fn)+'" src="'+url+'"><div class="pa"><button type="button" class="cp">複製這張</button><button type="button" class="s2 sh">分享</button><a class="s2" download="'+esc(fn)+'" href="'+url+'">下載</a></div><p class="msg" style="font-size:13.5px;margin:6px 0 0"></p>';
+  pl.appendChild(fig);var msg=fig.querySelector('.msg');
+  var bp=new Promise(function(res){cv.toBlob(res,'image/png');});
+  bp.then(function(b){var f=null;try{f=new File([b],fn,{type:'image/png'});}catch(e){}files[i]=f;var sb=fig.querySelector('.sh');
+   if(!(f&&navigator.canShare&&navigator.canShare({files:[f]})))sb.style.display='none';else sb.addEventListener('click',function(){navigator.share({files:[f],title:fn}).catch(function(){});});});
+  fig.querySelector('.cp').addEventListener('click',function(){if(navigator.clipboard&&window.ClipboardItem){try{navigator.clipboard.write([new ClipboardItem({'image/png':bp})]).then(function(){msg.textContent='已複製第 '+(i+1)+' 張，到 LINE 貼上';msg.style.color='#16A34A';},function(){msg.textContent='不能直接複製：請長按圖片選「拷貝」';msg.style.color='#DC2626';});return;}catch(e){}}msg.textContent='不能直接複製：請長按圖片選「拷貝」';msg.style.color='#DC2626';});});
+ var ab=ov.querySelector('.all');if(ab)ab.addEventListener('click',function(){var fs=files.filter(Boolean);
+  if(fs.length&&navigator.canShare&&navigator.canShare({files:fs}))navigator.share({files:fs,title:name}).catch(function(){});else ab.textContent='這台裝置不能一次分享多張，請一張一張複製';});
  ov.classList.add('on');ov.scrollTop=0;}
 var tt=0;
 function toast(msg,err){ensureCss();var t=document.getElementById('psh-toast');
@@ -110,11 +124,12 @@ function toast(msg,err){ensureCss();var t=document.getElementById('psh-toast');
  t.innerHTML='<span>'+esc(msg)+'</span><button type="button">看圖片</button>';t.className=err?'err on':'on';clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('on');},6000);}
 /* 一鍵複製：一定要在按下去的當下呼叫 clipboard.write（內容晚一點才好也可以） */
 function copy(make,name,btn){
- if(btn){btn.disabled=true;}var cvp=fontsReady().then(make).then(function(sp){var cv=draw(sp);lastCv=cv;lastName=name;return cv;});
- var bp=cvp.then(function(cv){return new Promise(function(res){cv.toBlob(res,'image/png');});});
+ if(btn){btn.disabled=true;}var cvp=fontsReady().then(make).then(function(sp){var cvs=draw(sp);lastCv=cvs;lastName=name;return cvs;});
+ var bp=cvp.then(function(cvs){return new Promise(function(res){cvs[0].toBlob(res,'image/png');});});
  function done(){if(btn)btn.disabled=false;}
- function fail(){cvp.then(function(cv){done();show(cv,name,'這個瀏覽器不讓網頁直接複製圖片：手機請長按圖片選「拷貝」，電腦請在圖片上按右鍵「複製圖片」。');}).catch(function(e){done();toast('產生圖片失敗：'+e.message,1);});}
- if(navigator.clipboard&&window.ClipboardItem){try{navigator.clipboard.write([new ClipboardItem({'image/png':bp})]).then(function(){done();toast('已複製圖片，到 LINE 直接貼上');},fail);return;}catch(e){}}
+ function fail(){cvp.then(function(cvs){done();show(cvs,name,'這個瀏覽器不讓網頁直接複製圖片：手機請長按圖片選「拷貝」，電腦請在圖片上按右鍵「複製圖片」。');}).catch(function(e){done();toast('產生圖片失敗：'+e.message,1);});}
+ function ok(){cvp.then(function(cvs){done();if(cvs.length>1)show(cvs,name,'內容比較多，分成 '+cvs.length+' 張（一張太長傳到 LINE 會被壓糊）。第 1 張已複製；可按「全部分享到 LINE」一次傳全部，或一張一張「複製這張」。');else toast('已複製圖片，到 LINE 直接貼上');});}
+ if(navigator.clipboard&&window.ClipboardItem){try{navigator.clipboard.write([new ClipboardItem({'image/png':bp})]).then(ok,fail);return;}catch(e){}}
  fail();}
 /* ---------- 從畫面讀內容 ---------- */
 function site(){return /巧克力/.test(document.title)?'巧克力':'酒類';}
