@@ -703,7 +703,8 @@ var t=new Date(n.getFullYear(),n.getMonth(),n.getDate());document.querySelectorA
         <input type="search" id="q-gift" placeholder="搜尋正貨／贈品…" aria-label="搜尋滿額贈">
         <button class="fold" id="fold-gift" aria-pressed="false">全部收合</button>
       </div>
-    <div class="tiles" id="gifts"></div>
+    <div class="gfl" id="gfl" role="group" aria-label="篩選滿額贈"><button type="button" data-f="" class="on">全部</button><button type="button" data-f="新">本月新增</button><button type="button" data-f="新改">新增＋異動</button></div>
+<div class="tiles" id="gifts"></div>
 
     <details class="wine expired" id="exp-gift">
       <summary>已失效贈品活動　<small>11 月有、12 月取消 — 要比對新舊時再打開</small></summary>
@@ -1853,5 +1854,18 @@ relabel();place();setTimeout(function(){relabel();place();},900);
  function later(){setTimeout(function(){(window.requestIdleCallback||setTimeout)(start,{timeout:4000});},1800);}
  if(document.readyState==='complete')later();else window.addEventListener('load',later);
 })();
-</script></body>
+</script><style id="gfl-css">.gfl{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 12px}.gfl button{font:inherit;font-size:14px;font-weight:700;padding:8px 14px;border-radius:999px;border:1px solid rgba(201,164,92,.5);background:transparent;color:#E8CD8A;cursor:pointer}.gfl button b{font-weight:700;margin-left:5px;opacity:.8}.gfl button.on{background:#C9A45C;color:#17120B;border-color:#C9A45C}#gifts .tile.fhide{display:none!important}</style>
+<script id="gfl-js">/* r375 滿額贈篩選：全部／本月新增／新增＋異動 */
+(function(){function go(){var box=document.getElementById('gfl'),host=document.getElementById('gifts');if(!box||!host||typeof DATA==='undefined'||!DATA.gifts)return;
+ var T=[].slice.call(host.querySelectorAll(':scope>.tile'));if(T.length!==DATA.gifts.length){return setTimeout(go,300);}
+ T.forEach(function(t,i){t.dataset.gf=DATA.gifts[i].flag||'';});
+ var nNew=DATA.gifts.filter(function(g){return g.flag==='新';}).length,nAll=DATA.gifts.length,nChg=DATA.gifts.filter(function(g){return g.flag;}).length;
+ var mon=((document.querySelector('h2.grp small#gift-n')||{}).parentNode||{textContent:''}).textContent.match(/(\d+)\s*月滿額贈/);mon=mon?mon[1]+' 月':'本月';
+ var B=box.querySelectorAll('button');B[0].innerHTML='全部<b>'+nAll+'</b>';B[1].innerHTML=mon+'新增<b>'+nNew+'</b>';B[2].innerHTML='新增＋異動<b>'+nChg+'</b>';
+ box.addEventListener('click',function(e){var b=e.target.closest('button[data-f]');if(!b)return;
+  [].forEach.call(B,function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b?'true':'false');});
+  var f=b.dataset.f;T.forEach(function(t){var g=t.dataset.gf;t.classList.toggle('fhide',!!f&&!(g&&f.indexOf(g)>=0));if(f)t.classList.remove('folded');});});}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(go,0);});else setTimeout(go,0);})();
+</script>
+</body>
 </html>
