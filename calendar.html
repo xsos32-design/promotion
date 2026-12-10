@@ -115,6 +115,7 @@ html.noir:not(#_a):not(#_b) li.galrow .line>.r15th.none+span{grid-area:nm!import
   <div class="cal-grid" id="cal-grid" role="grid"></div>
   
   <ol class="cal-legend" id="cal-legend"></ol>
+  <div id="cal-pick" hidden></div>
   <p class="cal-foot">日期以你手機／電腦當下的日期為準；「送完為止」的檔沒有結束日，色條一路畫到月底。實際折抵與贈品發放以 POS 與現場公告為準。</p>
 </section>
 
@@ -279,6 +280,21 @@ body.cal-solo .cal-start:not(.pick){opacity:.2}
 <script id="cal-js">
 (function(){
   var CAL=[{"k": "a7", "cat": "wine", "short": "臻選獻禮 酒區滿$8,000抵$200／滿$18,800抵$600或拉桿箱", "mini": "臻選獻禮 A7", "n": "酒區限定・臻選獻禮（A7）：酒區單筆折後滿 $8,000 現抵 $200；滿 $18,800 現抵 $600 或送 20 吋前開拉桿箱（2 擇 1）", "s": "全區酒區（大類 09）・不累計・菸、雪茄不參加・採購「單瓶滿兩萬現抵一千」品項不參加・選拉桿箱要先取消現抵促銷單再 KEY 贈品條碼", "c": "purple", "r": [["2026-11-16", "2026-12-15"]]}, {"k": "b5_gwp", "cat": "wine", "short": "兆豐店 酒折後滿$18,800 送拉桿箱", "mini": "兆豐店 拉桿箱", "n": "T2 兆豐正式店開幕（B5）：酒區單筆折後滿 $18,800 送 20 吋前開拉桿箱", "s": "只有 T2 入境店兆豐正式店・限量・活動代碼 B5（遇其他代碼以 B5 為主）・不能和 $200 券一起拿", "c": "blue", "r": [["2026-11-01", "2026-11-15"]]}, {"k": "b5_vch", "cat": "wine", "short": "兆豐店 $200 券 酒滿$2,000 折$200", "mini": "兆豐店 抵用券", "n": "T2 兆豐正式店開幕（B5）：預售提貨區派發酒類抵用券，折後滿 $2,000 折 $200", "s": "只有 T2 入境店兆豐正式店・券限派發當天用・每筆 1 張・不能和 RICHCLUB 電子票券併用・不能和拉桿箱滿額贈一起拿", "c": "brown", "r": [["2026-11-01", "2026-11-15"]]}, {"k": "member", "cat": "both", "short": "會員 來店送招牌燈", "n": "凡會員送來店禮：招牌燈（磁吸潮台小燈箱）", "s": "不限金額・限量送完為止・10 月底已送完，11 月不再送", "c": "purple", "r": [["2026-09-22", "2026-10-31"]]}, {"k": "noodle_w", "cat": "wine", "short": "酒類 單筆2瓶 送泡麵2杯", "n": "泡麵 A3（酒類）：單筆買 2 瓶 → 送泡麵 2 杯", "s": "口味：麻油、牛肉（現場說法；公文寫口味隨機）・每人限一次・要 key A3・10 月底已送完，11 月不再送", "c": "brown", "r": [["2026-09-24", "2026-10-31"]]}, {"k": "noodle_c", "cat": "choc", "short": "巧克力 折後滿$1,500 送泡麵2杯", "n": "泡麵 A3（巧克力／食品）：折扣後滿 $1,500 → 送泡麵 2 杯", "s": "樂高不算進去・每人限一次・口味隨機・10 月底已送完，11 月不再送", "c": "teal", "r": [["2026-09-24", "2026-10-31"]]}, {"k": "d150", "cat": "choc", "short": "巧克力 滿$2,000 折$150", "n": "國產食品＆巧克力：滿 $2,000 折 $150", "s": "整段都有・樂高不算進去", "c": "green", "r": [["2026-09-22", "2026-10-31"]]}, {"k": "d100", "cat": "choc", "short": "巧克力 折後滿$1,800 折$100", "n": "國產食品＆巧克力：折扣後滿 $1,800 折 $100", "s": "11 月整段都有・樂高不算進去", "c": "green", "r": [["2026-11-01", "2026-11-30"]]}, {"k": "bag", "cat": "choc", "short": "巧克力 折後滿$4,000 送透明旅行袋", "n": "巧克力／食品：折扣後滿 $4,000 → 送透明旅行袋", "s": "只有三段，中間沒有・限量 1,900 個・樂高不算進去", "c": "red", "r": [["2026-09-24", "2026-09-28"], ["2026-10-02", "2026-10-11"], ["2026-10-23", "2026-10-26"]]}, {"k": "tote", "cat": "both", "short": "入境店 單筆4件(含1件酒) 送購物袋", "n": "桃園機場入境店限定：巧克力／酒／國產食品／樂高 單筆 4 件（需含 1 件酒）→ 送漢字翻轉藝術購物袋", "s": "每筆限 1 份・送完為止・不累贈・菸／雪茄／黃金／藥類／外招櫃不參加", "c": "blue", "r": [["2026-10-02", "2026-10-11"], ["2026-10-23", "2026-10-26"]]}, {"k": "tier", "cat": "both", "short": "10月促銷表 折扣級距（酒＋巧克力）", "n": "10 月促銷表折扣級距（酒類活動辦法＋巧克力促銷表）", "s": "整月（底色參考，灰色）・酒：單件滿 $20,000 折 $1,000 延續・巧克力：2026/10 促銷表（2 件 7 折／85 折、3 件 65／75／8 折）", "c": "gray", "r": [["2026-10-01", "2026-10-31"]]}, {"k": "r361_w", "cat": "wine", "short": "11月酒類辦法 延長到12/8", "mini": "酒類辦法延長", "n": "11 月酒類活動辦法延長到 12/8（12/1 起加台灣菸酒 8 項同品項 2 瓶 95 折，保稅限定）", "s": "折扣照 11 月表・單件滿 $20,000 折 $1,000 照舊", "c": "gray", "r": [["2026-11-01", "2026-12-08"]]}, {"k": "r361_g", "cat": "wine", "short": "12月酒類滿額贈", "mini": "12月滿額贈", "n": "12 月酒類滿額贈（57 組，看活動比較卡「滿額贈」）", "s": "滿數量可累贈・滿金額不可累贈・同一正貨多門檻擇一", "c": "blue", "r": [["2026-12-01", "2026-12-31"]]}, {"k": "r361_c", "cat": "choc", "short": "12月巧克力促銷表", "mini": "12月巧克力", "n": "12 月巧克力促銷表（2 件 7／85 折、3 件 65／75／8 折、單一促銷價）", "s": "12/1–12/31・不同品牌可混搭同折扣", "c": "gray", "r": [["2026-12-01", "2026-12-31"]]}, {"k": "x26_cash", "cat": "choc", "short": "耶誕 折後滿$2,000現抵$150", "mini": "滿2千抵150", "n": "冬日繽紛購物：單筆折後滿 $2,000 現抵 $150（以此類推）", "s": "只有入境 07 巧克力・可與 10/11/12/13/15 跨大類打單・09 酒不適用・票券 97E59922A1000010", "c": "red", "r": [["2026-12-01", "2027-01-11"]]}, {"k": "x26_mem", "cat": "both", "short": "會員來店送CONA'S巧克力禮盒", "mini": "會員來店禮", "n": "會員來店禮：會員消費不限金額送 CONA'S 巧克力禮盒（2992543012601）", "s": "每位會員限領 1 份・限量送完為止・排除菸藥餐飲，酒可以・入境出境都有", "c": "purple", "r": [["2026-12-01", "2027-01-11"]]}, {"k": "x26_cal", "cat": "both", "short": "任3件酒/巧克力送聯名桌曆", "mini": "聯名桌曆", "n": "跨年聯名禮：單筆任 3 件指定類別（酒／巧克力）送「一起吃遍臺島吧」聯名桌曆（2992543012691）", "s": "12/15 起送完為止・限旗艦店／桃園／松山／台中／高雄", "c": "green", "r": [["2026-12-15", "2027-01-11"]]}, {"k": "x26_note", "cat": "both", "short": "折後滿$2,027送聯名手帳本", "mini": "聯名手帳本", "n": "跨年聯名禮：單筆折後滿 $2,027 送聯名手帳本（2992543012701）", "s": "12/25 起送完為止・每位會員限領 1 份・酒可計入", "c": "green", "r": [["2026-12-25", "2027-01-11"]]}, {"k": "r382_w", "cat": "wine", "short": "12月酒類辦法 12/9起", "mini": "12月酒類辦法", "n": "12 月酒類活動辦法（12/9 起；新增布赫拉迪 2 款、格蘭利威 12 年 Excellence、噶瑪蘭 2 款國籍限定，拿掉格蘭菲迪 31 年等 6 款）", "s": "單件滿 $20,000 折 $1,000 照舊・台灣菸酒同品項 2 瓶 95 折（限保稅）照舊", "c": "gray", "r": [["2026-12-09", "2026-12-31"]]}];
+  (function(){ var P=['blue','red','green','purple','brown','teal','pink','yellow','slate','olive'], done=[];
+    var A=CAL.slice().sort(function(a,b){ return a.r[0][0]<b.r[0][0]?-1:a.r[0][0]>b.r[0][0]?1:0; });
+    A.forEach(function(c){ c._s=c.r[0][0]; c._e=c.r[c.r.length-1][1]||'9999-12-31'; c._o=c.c; });
+    function ov(a,b){ return !(a._e<b._s || a._s>b._e); }
+    /* 1. 原本的顏色先保留（同時進行撞色時，後開始的那一檔才換） */
+    var rest=[];
+    A.forEach(function(c){ if(P.indexOf(c.c)>=0 && !done.some(function(o){ return o.c===c.c && ov(o,c); })) done.push(c); else rest.push(c); });
+    /* 2. 撞色的、灰色的：挑同期間沒人用、也不是同期間別檔原色的顏色 */
+    rest.forEach(function(c){ var busy={};
+      done.forEach(function(o){ if(ov(o,c)) busy[o.c]=1; });
+      A.forEach(function(o){ if(o!==c && ov(o,c)) busy['o_'+o._o]=1; });
+      var col=null;
+      for(var q=0;!col && q<P.length;q++) if(!busy[P[q]] && !busy['o_'+P[q]]) col=P[q];
+      for(var q2=0;!col && q2<P.length;q2++) if(!busy[P[q2]]) col=P[q2];
+      c.c=col||c.c; done.push(c); }); })();
   var grid=document.getElementById('cal-grid'), leg=document.getElementById('cal-legend'),
       title=document.getElementById('cal-title'), sec=document.getElementById('view-cal');
   if(!grid||!sec) return;
@@ -317,11 +333,27 @@ body.cal-solo .cal-start:not(.pick){opacity:.2}
     });
   }
   var _rz; window.addEventListener('resize',function(){ clearTimeout(_rz); _rz=setTimeout(function(){ if(!sec.hidden) fitLanes(); },120); });
+  function pickBox(t){
+    var box=document.getElementById('cal-pick'); if(!box) return;
+    var c=null; for(var i=0;i<CAL.length;i++) if(CAL[i].k===pick) c=CAL[i];
+    if(!c){ box.hidden=true; box.innerHTML=''; return; }
+    var st=c.tbd?['tbd','日期待確認']:status(c,t), left='';
+    if(st[0]==='on'){ var rr=inRange(c,t); if(rr&&rr[1]){ var dl=Math.round((D(rr[1])-t)/864e5); left=dl===0?'今天最後一天':'剩 '+dl+' 天'; } }
+    if(st[0]==='soon'){ var ds=Math.round((D(c.r[0][0])-t)/864e5); left=ds===1?'明天開始':ds+' 天後開始'; }
+    var rg=c.r.map(function(x){ return md(x[0])+(x[1]?'–'+md(x[1]):' 起・送完為止'); }).join('、');
+    box.innerHTML='<button type="button" class="x" aria-label="回到全部">✕</button>'
+      +'<div class="ph"><i class="c-'+c.c+'"></i><span class="ct">'+CATN[c.cat]+'</span><span class="st '+st[0]+'">'+st[1]+'</span></div>'
+      +'<b>'+c.n+'</b><div class="pr">'+rg+(left?'<em>'+left+'</em>':'')+'</div>'+(c.s?'<div class="ps">'+c.s+'</div>':'')
+      +'<div class="pf">再點一次色條、活動卡或 ✕ 回到全部</div>';
+    box.hidden=false;
+  }
   function render(){
     var y=cur.getFullYear(), m=cur.getMonth(), t=today();
     title.textContent=y+' 年 '+(m+1)+' 月';
     var list=CAL.filter(function(c){return touches(c,y,m) && (cat==='all'||c.cat==='both'||c.cat===cat);});
+    list.sort(function(a,b){ return a.r[0][0]<b.r[0][0]?-1:a.r[0][0]>b.r[0][0]?1:((a.r[a.r.length-1][1]||'9')<(b.r[b.r.length-1][1]||'9')?-1:1); });/*r416cal*/
     var lanes=list.filter(function(c){return !isOpen(c);}), opens=list.filter(isOpen);
+    pickBox(t);
     var h='';
     ['日','一','二','三','四','五','六'].forEach(function(d,i){ h+='<div class="cal-dow'+(i===0||i===6?' we':'')+'">'+d+'</div>'; });
     var first=new Date(y,m,1), start=new Date(y,m,1-first.getDay());
@@ -334,10 +366,10 @@ body.cal-solo .cal-start:not(.pick){opacity:.2}
       h+='<div class="'+cls+'" data-d="'+ymd(d)+'"><span class="n">'+d.getDate()+'</span>';
       rowLanes.forEach(function(c){
         var r=inRange(c,d), k='cal-lane', lab='', rowNo=Math.floor(i/7);
-        if(r){ k+=' on c-'+c.c+(c.tbd?' tbd':''); if(ymd(d)===r[0]&&!c.tbd) k+=' s'; if(r[1]&&ymd(d)===r[1]) k+=' e'; if(pick===c.k) k+=' pick';
+        if(r){ k+=' on c-'+c.c+(c.tbd?' tbd':'')+(d<t?' pd':''); if(ymd(d)===r[0]&&!c.tbd) k+=' s'; if(r[1]&&ymd(d)===r[1]) k+=' e'; if(pick===c.k) k+=' pick';
           if((ymd(d)===r[0] || d.getDay()===0 || d.getDate()===1 || i===0)){/*r36cal*/
             var n=1; for(var q=1;q<7-d.getDay();q++){ var dd=new Date(d.getFullYear(),d.getMonth(),d.getDate()+q); if(dd.getMonth()===d.getMonth() && inRange(c,dd)===r) n++; else break; }
-            lab='<span class="cal-lab'+(n===1?' mini':'')+'" style="width:calc('+n+'00% + '+(n-1)+'px - 12px)" title="'+String(c.short||c.n).replace(/"/g,'&quot;')+'">'+(n===1?nw(c.mini||String(c.short||c.n).split(' ')[0]):nw(c.short||c.n))+'</span>';/*r156mini*/
+            lab='<span class="cal-lab'+(n===1?' mini':'')+'" style="width:calc('+n+'00% + '+(n-1)+'px - 12px)" title="'+String(c.short||c.n).replace(/"/g,'&quot;')+'">'+(n<4?(c.mini||String(c.short||c.n).split(' ')[0]):(c.short||c.n))+'</span>';/*r156mini*/
           } }
         h+='<div class="'+k+'" data-row="'+rowNo+'" data-k="'+c.k+'">'+lab+'</div>';
       });
@@ -347,14 +379,22 @@ body.cal-solo .cal-start:not(.pick){opacity:.2}
     grid.innerHTML=h; fitLanes();
     if(!list.length){ leg.innerHTML='<li class="cal-empty" style="display:block">這個月沒有這一類的活動。</li>'; return; }
     var H='';
-    if(lanes.length) H+='<li class="cal-gh">有期限的活動（色條＝期間）</li>'+lanes.map(function(c){
-      var st=c.tbd?['tbd','日期待確認']:status(c,t);
+    function li(c){
+      var st=c.tbd?['tbd','日期待確認']:status(c,t), left='';
+      if(st[0]==='on'){ var rr=inRange(c,t); if(rr&&rr[1]){ var dl=Math.round((D(rr[1])-t)/864e5); left=dl===0?'今天最後一天':'剩 '+dl+' 天'; } }
+      if(st[0]==='soon'){ var ds=Math.round((D(c.r[0][0])-t)/864e5); left=ds===1?'明天開始':ds+' 天後開始'; }
       var rg=c.tbd?'<span class="tbd">日期待確認</span>'
         :c.r.map(function(x){ return '<u>'+md(x[0])+(x[1]?'–'+md(x[1]):' 起')+'</u>'; }).join('・');
       return '<li data-k="'+c.k+'" class="m-'+c.c+' '+(pick===c.k?'pick ':'')+(st[0]==='over'?'over':'')+'">'
-        +'<span class="sw c-'+c.c+'"></span><span><b><span class="ct">'+CATN[c.cat]+'</span>'+c.n+'</b><span class="rg">'+rg+'</span>'
+        +'<span class="sw c-'+c.c+'"></span><span><b><span class="ct">'+CATN[c.cat]+'</span>'+c.n+'</b><span class="rg">'+rg+(left?'<em class="left'+(st[0]==='on'&&/剩 [0-3] 天|今天/.test(left)?' hot':'')+'">'+left+'</em>':'')+'</span>'
         +(c.s?'<span class="sb">'+c.s+'</span>':'')+'</span><span class="st '+st[0]+'">'+st[1]+'</span></li>';
-    }).join('');
+    }
+    function endOf(c){ var rr=inRange(c,t); return rr&&rr[1]?rr[1]:'9999'; }
+    var gOn=[],gSoon=[],gOver=[];
+    lanes.forEach(function(c){ var st=c.tbd?'soon':status(c,t)[0]; (st==='over'?gOver:st==='on'?gOn:gSoon).push(c); });
+    gOn.sort(function(a,b){ return endOf(a)<endOf(b)?-1:1; });
+    if(gOn.length) H+='<li class="cal-gh">進行中 '+gOn.length+' 檔（快結束的排前面）</li>'+gOn.map(li).join('');
+    if(gSoon.length) H+='<li class="cal-gh">尚未開始 '+gSoon.length+' 檔</li>'+gSoon.map(li).join('');
     if(opens.length) H+='<li class="cal-gh">送完為止（只標開始日）</li>'+opens.map(function(c){
       var started=t>=D(c.r[0][0]);
       return '<li data-k="'+c.k+'" class="open '+(pick===c.k?'pick':'')+'">'
@@ -362,6 +402,7 @@ body.cal-solo .cal-start:not(.pick){opacity:.2}
         +'<span class="rg"><u>'+md(c.r[0][0])+' 開始</u>・送完為止</span>'
         +(c.s?'<span class="sb">'+c.s+'</span>':'')+'</span><span class="st '+(started?'on':'soon')+'">'+(started?'進行中':'尚未開始')+'</span></li>';
     }).join('');
+    if(gOver.length) H+='<li class="cal-over"><details'+(gOver.some(function(c){return c.k===pick;})?' open':'')+'><summary>已結束 '+gOver.length+' 檔（點開看）</summary><ol>'+gOver.map(li).join('')+'</ol></details></li>';
     leg.innerHTML=H;
   }
   sec.addEventListener('click',function(e){
@@ -373,7 +414,8 @@ body.cal-solo .cal-start:not(.pick){opacity:.2}
       if(n===0){ var t=today(); cur=new Date(t.getFullYear(),t.getMonth(),1); }
       else cur=new Date(cur.getFullYear(),cur.getMonth()+n,1);
       render(); return; }
-    var li=e.target.closest('.cal-legend li[data-k]');
+    if(e.target.closest('#cal-pick .x')){ pick=null; document.body.classList.remove('cal-solo'); render(); return; }
+    var li=e.target.closest('.cal-legend li[data-k], .cal-lane.on[data-k]');
     if(li){ var k=li.getAttribute('data-k'); pick=(pick===k)?null:k;
       document.body.classList.toggle('cal-solo',!!pick); render(); }
   });
@@ -385,7 +427,7 @@ body.cal-solo .cal-start:not(.pick){opacity:.2}
   });
   document.addEventListener('visibilitychange',function(){ if(!document.hidden && !sec.hidden) render(); });
   /* ===== 存成照片：直接在 canvas 上畫一張月曆海報 ===== */
-  var PAL={red:'#DC2626',green:'#16A34A',yellow:'#EAB308',black:'#18181B',drop:'#DC2626',add:'#16A34A',swap:'#F97316',blue:'#1D4ED8',purple:'#7C3AED',brown:'#CA8A04',pink:'#DB2777',teal:'#685943',accent:'#CA8A04',gray:'#CAC9C6',open:'#52525B'};
+  var PAL={red:'#DC2626',green:'#16A34A',yellow:'#EAB308',black:'#18181B',drop:'#DC2626',add:'#16A34A',swap:'#F97316',blue:'#1D4ED8',purple:'#7C3AED',brown:'#CA8A04',pink:'#DB2777',teal:'#685943',accent:'#CA8A04',gray:'#CAC9C6',open:'#52525B',slate:'#4B6A88',olive:'#6B7A1F'};
   var INK='#18181B',INK2='#52525B',INK3='#A1A1AA',LINE='#E4E4E7',BG='#FFFFFF',SURF='#FFFFFF',SURF2='#F4F4F5';
   var FS='"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif', FSER='"Noto Serif TC","Songti TC",serif', FMONO='"IBM Plex Mono",ui-monospace,monospace';
   function rr(x,c,y,w,h,r){ x.beginPath(); x.moveTo(c+r,y); x.arcTo(c+w,y,c+w,y+h,r); x.arcTo(c+w,y+h,c,y+h,r); x.arcTo(c,y+h,c,y,r); x.arcTo(c,y,c+w,y,r); x.closePath(); }
@@ -832,7 +874,7 @@ body{color:#1E1A14!important}
 #view-cal .cal-legend .st.over{color:#9C9282!important;background:#EFEAE0!important}
 #view-cal .cal-foot{color:#7A6A4C!important;font-size:12px!important}
 </style><script id="r18-cal-js">(function(){var h=document.querySelector('#view-cal .cal-head h2 span');if(h)h.textContent='活動月曆';
-var p=document.querySelector('#view-cal .cal-head p');if(p)p.textContent='每一檔的期間用色條畫在日期上，點下方活動只看那一檔。';})();
+var p=document.querySelector('#view-cal .cal-head p');if(p)p.textContent='色條＝活動期間；點色條或下方活動卡，可以看完整內容、只看那一檔，再點一次回到全部。';})();
 (function(){function f(){try{window.dispatchEvent(new Event('resize'));}catch(e){}}setTimeout(f,60);setTimeout(f,600);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(f);window.addEventListener('load',f);})();
 </script><style id="r19-dk">/* r19 月曆與列印卡頁：手機深色模式時改深藍底（列印卡本身維持白色，方便預覽列印效果） */
 @media (prefers-color-scheme:dark){
@@ -923,5 +965,55 @@ section.card .en,#r16home .en,.en,i.en,.navhead .sub{font-style:normal!important
  function later(){setTimeout(function(){(window.requestIdleCallback||setTimeout)(start,{timeout:4000});},1800);}
  if(document.readyState==='complete')later();else window.addEventListener('load',later);
 })();
-</script></body>
+</script>
+<style id="r416-cal">
+/* r416 活動月曆整理 */
+#view-cal .cal-lane{height:21px!important;cursor:pointer}
+#view-cal .cal-lab{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;font-size:11.5px!important;line-height:17px!important;padding:2px 0!important}
+#view-cal .cal-lane.on.pd{box-shadow:inset 0 0 0 60px rgba(20,18,15,.6)!important}
+html[data-xwmode="light"] #view-cal .cal-lane.on.pd{box-shadow:inset 0 0 0 60px rgba(250,247,240,.55)!important}
+html[data-xwmode="light"] #view-cal .cal-lane.on .cal-lab{text-shadow:0 0 3px rgba(0,0,0,.55),0 0 1px rgba(0,0,0,.6)}
+#view-cal .cal-lab{z-index:3}
+#view-cal .cal-lane.on.c-blue,#view-cal .cal-legend .sw.c-blue{background:#2F5FC4!important}
+#view-cal .cal-lane.on.c-red,#view-cal .cal-legend .sw.c-red{background:#C2353B!important}
+#view-cal .cal-lane.on.c-green,#view-cal .cal-legend .sw.c-green{background:#1E8A4C!important}
+#view-cal .cal-lane.on.c-purple,#view-cal .cal-legend .sw.c-purple{background:#7A3FD6!important}
+#view-cal .cal-lane.on.c-brown,#view-cal .cal-legend .sw.c-brown{background:#A0622A!important}
+#view-cal .cal-lane.on.c-teal,#view-cal .cal-legend .sw.c-teal{background:#13857F!important}
+#view-cal .cal-lane.on.c-pink,#view-cal .cal-legend .sw.c-pink{background:#B83D7E!important}
+#view-cal .cal-lane.on.c-yellow,#view-cal .cal-legend .sw.c-yellow{background:#A87C00!important}
+#view-cal .cal-lane.on.c-slate,#view-cal .cal-legend .sw.c-slate{background:#4B6A88!important}
+#view-cal .cal-lane.on.c-olive,#view-cal .cal-legend .sw.c-olive{background:#6B7A1F!important}
+#view-cal .cal-lane.on .cal-lab{color:#FFFFFF!important}
+#view-cal .cal-legend li.cal-over{display:block!important;grid-template-columns:none!important}
+#cal-pick{position:fixed;left:10px;right:10px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;max-width:740px;margin:0 auto;max-height:46vh;overflow:auto;padding:14px 16px 12px;border-radius:18px;background:#FFFFFF;border:1px solid #D3CAB9;box-shadow:0 10px 40px rgba(0,0,0,.35);color:#1E1A14}
+#cal-pick .x{position:absolute;right:8px;top:8px;width:40px;height:40px;border:0;border-radius:999px;background:#EFEAE0;color:#1E1A14;font-size:18px;cursor:pointer}
+#cal-pick .ph{display:flex;align-items:center;gap:8px;margin:0 44px 6px 0}
+#cal-pick .ph i{width:12px;height:12px;border-radius:3px}
+#cal-pick .ph .ct{font-size:11px;padding:1px 8px;border:1px solid #D3CAB9;border-radius:999px;color:#7A6A4C}
+#cal-pick .ph .st{font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px}
+#cal-pick .ph .st.on{color:#0B6F55;background:#DFF1EA}#cal-pick .ph .st.soon,#cal-pick .ph .st.over{color:#4E4434;background:#EFEAE0}
+#cal-pick b{display:block;font-size:15.5px;line-height:1.5;margin-right:30px}
+#cal-pick .pr{margin-top:6px;font-size:13.5px;font-weight:700;color:#4E4434}
+#cal-pick .pr em{font-style:normal;margin-left:10px;color:#B3261E}
+#cal-pick .ps{margin-top:6px;font-size:12.5px;line-height:1.7;color:#6B604E}
+#cal-pick .pf{margin-top:8px;font-size:11.5px;color:#9C9282}
+#cal-pick i.c-blue{background:#2F5FC4}#cal-pick i.c-red{background:#C2353B}#cal-pick i.c-green{background:#1E8A4C}#cal-pick i.c-purple{background:#7A3FD6}#cal-pick i.c-brown{background:#A0622A}#cal-pick i.c-teal{background:#13857F}#cal-pick i.c-pink{background:#B83D7E}#cal-pick i.c-yellow{background:#A87C00}#cal-pick i.c-slate{background:#4B6A88}#cal-pick i.c-olive{background:#6B7A1F}
+html.noir #cal-pick,html[data-theme="dark"] #cal-pick{background:#1E1913;border-color:#4A4031;color:#F3EAD7}
+html.noir #cal-pick .x,html[data-theme="dark"] #cal-pick .x{background:#2E271F;color:#F3EAD7}
+html.noir #cal-pick .pr,html[data-theme="dark"] #cal-pick .pr{color:#E8CD8A}
+html.noir #cal-pick .pr em,html[data-theme="dark"] #cal-pick .pr em{color:#F0A39C}
+html.noir #cal-pick .ps,html[data-theme="dark"] #cal-pick .ps{color:#CFC3AA}
+html.noir #cal-pick .ph .ct,html[data-theme="dark"] #cal-pick .ph .ct{color:#C9B48A;border-color:#4A4031}
+body.cal-solo #view-cal{padding-bottom:48vh}
+#view-cal .cal-legend .left{font-style:normal;margin-left:8px;font-size:12px;font-weight:700;color:#7A6A4C}
+#view-cal .cal-legend .left.hot{color:#B3261E}
+#view-cal .cal-legend li.cal-over{list-style:none;padding:0;border:0;background:none}
+#view-cal .cal-legend li.cal-over summary{cursor:pointer;font-size:13px;font-weight:700;color:#7A6A4C;padding:10px 2px}
+#view-cal .cal-legend li.cal-over ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+#view-cal .cal-legend li.cal-over li{opacity:.7}
+html.noir #view-cal .cal-legend .left,html[data-theme="dark"] #view-cal .cal-legend .left{color:#C9B48A}
+html.noir #view-cal .cal-legend .left.hot,html[data-theme="dark"] #view-cal .cal-legend .left.hot{color:#F0A39C}
+html.noir #view-cal .cal-legend li.cal-over summary,html[data-theme="dark"] #view-cal .cal-legend li.cal-over summary{color:#C9B48A}
+</style></body>
 </html>
