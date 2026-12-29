@@ -316,4 +316,5 @@ document.getElementById('cimg-save').addEventListener('click',function(){var nm=
   if(navigator.canShare&&navigator.canShare({files:[f]}))return navigator.share({files:[f],title:nm}).catch(function(){});
   var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=nm;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},2000);say('已下載圖片。','ok');})
  .catch(function(){say('圖片讀取失敗，請長按圖片選「儲存到照片」。','err');});});
-})();</script></body></html>
+})();</script><script src="/promotion/deals.js?v=1" defer></script>
+</body></html>
