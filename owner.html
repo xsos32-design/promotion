@@ -585,6 +585,6 @@ var v=null;try{v=localStorage.getItem('r124who');}catch(_){}
 if(!v||![].some.call(sel.options,function(o){return o.value===v;}))v=[].filter.call(sel.options,function(o){return o.value.split('|')[1]==='朱韋任';})[0].value;
 if(MA[1]){var bx=document.createElement('div');bx.id='r448m';bx.innerHTML='<button type="button" data-m="12">12 月<small>到 12/31</small></button><button type="button" data-m="1">1 月<small>1/1–1/31</small></button>';sel.parentNode.insertBefore(bx,sel);var en=document.createElement('p');en.id='r448e';sel.parentNode.insertBefore(en,sel);bx.addEventListener('click',function(ev){var b=ev.target.closest('button');if(b){setM(+b.getAttribute('data-m'));show(sel.value);}});setM(NW>=new Date(2027,0,1)?1:12);}
 sel.value=v;show(v);
-})();</script><script src="deals.js?v=1" defer></script>
+})();</script><script src="deals.js?v=2" defer></script>
 </body>
 </html>

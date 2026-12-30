@@ -1,6 +1,6 @@
 /* 折扣只改一個地方：活動速查頁。其他頁都用這支去讀，數字不同就以速查頁為準。
    巧克力來源：chocolatepromo/（index.html 或 jan.html 這類月份頁，看裡面 CMP 的 month 是不是這個月）
-   酒類來源：promotion/（DATA.tiles）
+   酒類來源：promotion/（index.html 或 jan.html 這類月份頁，DATA.tiles）
    用在：巧克力百科、巧克力挑選頁、酒類百科（數字不同會直接換成新的）；折扣小卡、負責人折扣圖（是圖，換不了，會提醒哪幾項不同）
    ?now=2027-01-05 可預覽其他日期。改版時檔名後面的 ?v= 要加一號。 */
 (function(){'use strict';
@@ -22,7 +22,9 @@ function choc(m){m=m||M;var us=['/chocolatepromo/','/chocolatepromo/'+MN[m-1]+'.
   var o={};['new','tchg','pchg','same'].forEach(function(g){(d[g]||[]).forEach(function(x){o[x.code]={t:x.tier,s:x.tier==='FIX'?x.sale:null,p:x.price,no:x.no||'',n:x.name,b:x.brand};});});return Object.keys(o).length?o:null;},go);}
  return go()['catch'](function(){return null});}
 function cut(h,k,open){var i=h.indexOf(k);if(i<0)return null;i=h.indexOf(open,i+k.length-1);var j=i,d=0,s=0,c;for(;j<h.length;j++){c=h[j];if(s){if(c==='\\')j++;else if(c==='"')s=0;}else if(c==='"')s=1;else if(c==='{'||c==='[')d++;else if(c==='}'||c===']'){if(!--d)break;}}try{return JSON.parse(h.slice(i,j+1))}catch(e){return null}}
-function liq(){return text('/promotion/').then(function(h){var e=/END=new Date\((\d{4}),(\d{1,2}),(\d{1,2})/.exec(h);if(e&&NOW>=new Date(+e[1],+e[2],+e[3]))return null;
+/* 酒類也有月份頁：index.html 過期就讀 jan.html 這類；m＝指定月份頁 */
+function liq(m){return m?liq1('/promotion/'+m+'.html',1):liq1('/promotion/').then(function(r){return r||liq1('/promotion/'+MN[M-1]+'.html')});}
+function liq1(u,any){return text(u).then(function(h){var e=/END=new Date\((\d{4}),(\d{1,2}),(\d{1,2})/.exec(h);if(!any&&e&&NOW>=new Date(+e[1],+e[2],+e[3]))return null;
  var d=cut(h,'const DATA = ','{'),w=cut(h,'WIKILINK','{');if(!d||!d.tiles||!w)return null;var o={},n={};
  d.tiles.forEach(function(t){n[t.t]=t.items.length;t.items.forEach(function(x){var k=w[x[0]];(k instanceof Array?k:k?[k]:[]).forEach(function(id){o[id]={t:t.t,sub:t.sub||'',n:x[0]};});});});return {id:o,n:n};})['catch'](function(){return null});}
 /* ── 提醒條 ── */
@@ -59,7 +61,7 @@ else if(/\/chocolatepromo\/card/.test(H))ready(function(){var c=D.querySelector(
   [].forEach.call(c.querySelectorAll('.top li'),function(li){if(li.classList.contains('h')){t=li.textContent.replace('（續）','').replace('（單件即享）','').trim();return;}var no=(li.querySelector('b')||{}).textContent,i=li.querySelector('i'),x=by[no],now=x?(x.t==='FIX'?'單一促銷價 $'+Number(x.s).toLocaleString('en-US'):label(x)):'已經沒有折扣',was=t+(i?' '+i.textContent:'');
    if(now.replace(/\s/g,'')!==was.replace(/\s/g,''))out.push('<li>'+esc(no)+(x?' '+esc(x.n):'')+'：現在是<b>'+esc(now)+'</b>，小卡印的是'+esc(was)+'</li>');});
   if(!out.length)return;var b=bar('這張小卡有 '+out.length+' 項還沒跟上活動速查，報價以活動速查為準。<ul style="margin:6px 0 0;padding-left:20px">'+out.join('')+'</ul>');if(b)c.parentNode.insertBefore(b,c.parentNode.firstChild);});});
-else if(/\/promotion\/card/.test(H))ready(function(){var c=D.querySelector('section.card');if(!c)return;liq().then(function(S){if(!S)return;var n={},t='',out=[];
+else if(/\/promotion\/card/.test(H))ready(function(){var c=D.querySelector('section.card');if(!c)return;var cm=/card_([a-z]{3})\.html/.exec(H);liq(cm&&cm[1]).then(function(S){if(!S)return;var n={},t='',out=[];
   function z(s){return s.replace(/（續）|・.*$|系列|大摩/g,'').replace(/\s/g,'');}
   [].forEach.call(c.querySelectorAll('.top li'),function(li){if(li.classList.contains('h')){t=z(li.textContent);n[t]=n[t]||0;}else if(t)n[t]++;});
   Object.keys(S.n).forEach(function(k){var a=z(k);if(n[a]!=null&&n[a]!==S.n[k])out.push('<li>'+esc(k)+'：活動速查 '+S.n[k]+' 支，小卡 '+n[a]+' 支</li>');});
