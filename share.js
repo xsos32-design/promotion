@@ -148,7 +148,7 @@ function giftRows(tile){return [].map.call(tile.querySelectorAll(':scope > ol > 
 function prods(tile){return [].map.call(tile.querySelectorAll('.gpl .gp'),function(a){var s=a.querySelector('span'),im=a.querySelector('img');return {t:txt(s||a),u:im?(im.currentSrc||im.src):''};});}
 function tileBlocks(tile,gift,withDiff,full){var tt=tileTitle(tile),B=[],sub=txt(tile.querySelector('.tile-h p'));
  B.push({gh:tt.t+(tt.tags.length?'（'+tt.tags.map(function(t){return t==='新'?'本月新增':(t==='改'?'和上月不同':t);}).join('、')+'）':''),ghs:sub,ghc:tt.tags.indexOf('新')>=0?NEW:(tt.tags.indexOf('改')>=0?CHG:ACC)});
- if(gift){var pl=prods(tile);if(pl.length)B.push({h:'適用商品',list:pl});B.push({rows:giftRows(tile)});
+ if(gift){var pl=prods(tile);B.push({rows:giftRows(tile)});/*r472 金額在前；「只看金額」時不放商品；整頁很多組時，超過 6 支只寫支數*/if(pl.length&&!tile.classList.contains('folded')){if(tile.__many&&pl.length>6)B.push({note:'適用商品 '+pl.length+' 支（單組按「複製」看全部）'});else B.push({h:'適用商品',list:pl});}
   var gd=tile.querySelector('.diff');if(withDiff&&gd&&txt(gd)){var gc=gd.cloneNode(true);[].forEach.call(gc.querySelectorAll('b'),function(e){e.textContent=e.textContent+' ';e.insertAdjacentText('beforebegin','\u3000');});B.push({note:txt(gc).replace(/：\s*/,'：')});}}
  else{var rows=[].filter.call(tile.querySelectorAll(':scope > ol > li'),function(li){return !li.classList.contains('psh-hide');}).map(function(li){return liRow(li,withDiff);});B.push({rows:rows,bold:false});}
  return B;}
@@ -178,7 +178,7 @@ function sectionSpec(host){var gift=isGift(host),m=modeOf(host),q=qOf(host),head
  if(q)sp.chips.push(['搜尋：'+q,INK2]);
  if(withDiff)sp.chips.push(['附上個月對照',CHG,'#FFEDD5']);
  if(!tiles.length)sp.blocks.push({note:'目前的篩選條件下沒有項目。',nc:INK2,nbg:SURF2});
- tiles.forEach(function(t){sp.blocks=sp.blocks.concat(tileBlocks(t,gift,withDiff));});
+ tiles.forEach(function(t){t.__many=gift&&tiles.length>20;sp.blocks=sp.blocks.concat(tileBlocks(t,gift,withDiff));t.__many=0;});
  if(m.f==='nc'&&!q)sp.blocks=sp.blocks.concat(expBlocks(host));
  return sp;}
 /* ---------- 折扣區的「全部／新增／新增＋異動」篩選（依品項的新／改標籤） ---------- */
