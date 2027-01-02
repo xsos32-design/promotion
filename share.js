@@ -177,8 +177,9 @@ function copy(make,name,btn){
  if(btn){btn.disabled=true;}var cvp=fontsReady().then(make).then(function(sp){var cvs=draw(sp);lastCv=cvs;lastName=name;return cvs;});
  var bp=cvp.then(function(cvs){/*r515*/if(cvs.length>1)throw new Error('multi');return new Promise(function(res){cvs[0].toBlob(res,'image/png');});});
  function done(){if(btn)btn.disabled=false;}
- function fail(){cvp.then(function(cvs){done();if(cvs.length>1){show(cvs,name,'一共 '+cvs.length+' 張，要全部傳才完整，少一張就少一段活動。');return;}show(cvs,name,'這個瀏覽器不讓網頁直接複製圖片：手機請長按圖片選「拷貝」，電腦請在圖片上按右鍵「複製圖片」。');}).catch(function(e){done();toast('產生圖片失敗：'+e.message,1);});}
- function ok(){cvp.then(function(cvs){done();toast('已複製圖片，到 LINE 直接貼上');});}
+ var fin=0;cvp.then(function(cvs){if(cvs.length>1)fail();else setTimeout(fail,6000);},fail);bp.catch(function(){});
+ function fail(){if(fin)return;fin=1;cvp.then(function(cvs){done();if(cvs.length>1){show(cvs,name,'一共 '+cvs.length+' 張，要全部傳才完整，少一張就少一段活動。');return;}show(cvs,name,'這個瀏覽器不讓網頁直接複製圖片：手機請長按圖片選「拷貝」，電腦請在圖片上按右鍵「複製圖片」。');}).catch(function(e){done();toast('產生圖片失敗：'+e.message,1);});}
+ function ok(){if(fin)return;fin=1;cvp.then(function(cvs){done();toast('已複製圖片，到 LINE 直接貼上');});}
  if(navigator.clipboard&&window.ClipboardItem){try{navigator.clipboard.write([new ClipboardItem({'image/png':bp})]).then(ok,fail);return;}catch(e){}}
  fail();}
 /* ---------- 從畫面讀內容 ---------- */
