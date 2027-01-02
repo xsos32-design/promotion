@@ -84,7 +84,7 @@ function compact(spec,groups){var B=[],aw=0,cv=document.createElement('canvas').
   var foot='';if(ns.length===1)foot=ns[0];else if(ns.length)foot=L.map(function(p){return (p.nt||[]).map(function(x){return x[0]+'：'+x[1];}).join('；');}).filter(Boolean).join('；');
   var old='';g.forEach(function(b){if(b.note&&!/^適用商品/.test(b.note)&&!/無此活動/.test(b.note))old=b.note.replace(/(送\s*\d+(?:\([^)]*\))?)\s*GWP\s+/g,'$1 ').replace(/NT\s+(?=\d)/g,'').replace(/—\s*GWP\s+/g,'— ');});
   var ex=[];if(!rb)g.slice(1).forEach(function(b){if(b.list&&b.list.length)ex.push((b.h?b.h+'：':'')+b.list.map(function(x){return (typeof x==='string'?x:x.t).replace(/(送\s*\d+)\s*GWP[\s-]+/g,'$1 ').replace(/NT\s+(?=\d)/g,'').replace(/^—\s*GWP\s+/,'');}).join('、'));});
-  if(isG){t=t.replace(/(YO|'s)(?=\d)/g,'$1 ').replace(/LTube$/,'L Tube');var w0=t.split(' ')[0];t=t.replace(/(\d(?:\.\d+)?L|全系列) (?=[A-Za-z\u4e00-\u9fff][^\/]*(?:\dL|全系列|$))/g,'$1、');if(w0.length>2)t=w0+t.slice(w0.length).replace(new RegExp(' '+w0.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?= )','g'),'、'+w0);}
+  if(isG){t=t.replace(/(YO|'s)(?=\d)/g,'$1 ').replace(/LTube$/,'L Tube');var w0=t.split(' ')[0];t=t.replace(/(\d(?:\.\d+)?L|全系列) (?!的)(?=[A-Za-z\u4e00-\u9fff][^\/]*(?:\dL|全系列|$))/g,'$1、');if(w0.length>2)t=w0+t.slice(w0.length).replace(new RegExp(' '+w0.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?= )','g'),'、'+w0);}
   var nb={top:1,ch:t,chs:rb?h.ghs:'',chc:h.ghc,ctags:tags,cr:L,foot:foot,old:old,ex:ex,ims:[]};if(isG)g.forEach(function(b){(b.ims||(/^適用商品/.test(b.h||'')?b.list:null)||[]).forEach(function(q){if(q&&q.im&&nb.ims.length<3)nb.ims.push(q.im);});});nb.sm=isG&&L.length===1&&L[0].a&&!old&&!ex.length&&!nb.chs&&t.length<=36&&L[0].b.length<=30&&foot.length<=60;
   var pb=B[B.length-1];if(nb.sm&&pb&&pb.sm&&!pb.duo)B[B.length-1]={top:1,duo:[pb,nb]};else B.push(nb);});
  return Object.assign({},spec,{blocks:B,cp:1,caw:Math.min(206,aw)});}
@@ -129,6 +129,7 @@ var css='#psh-ov{position:fixed;inset:0;z-index:2147483646;background:rgba(0,0,0
 +'#psh-ov .px{border:1px solid #D4D4D8;background:#fff;color:#18181B;border-radius:99px;width:38px;height:38px;font-size:18px;cursor:pointer}'
 +'#psh-ov img{display:block;width:100%;height:auto;border:1px solid #E4E4E7;border-radius:8px;-webkit-touch-callout:default}'
 +'#psh-ov .pa{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}#psh-ov .pa button,#psh-ov .pa a{font:600 15px "Noto Sans TC",sans-serif;padding:9px 16px;border-radius:99px;border:1px solid #18181B;background:#18181B;color:#fff;text-decoration:none;cursor:pointer}'
++'#psh-ov .pa .all{width:100%;min-height:52px;font-size:18px}#psh-ov .pa .all[disabled]{opacity:.5}#psh-ov .left{margin:8px 0 0;font-weight:700;color:#B91C1C}#psh-ov .left.ok{color:#15803D}'
 +'#psh-ov .pa .s2{background:#fff;color:#18181B}#psh-ov .hint{font-size:14px;color:#52525B;margin:0 0 8px}'
 +'#psh-toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:2147483645;display:none;align-items:center;gap:12px;max-width:92vw;padding:11px 14px 11px 18px;border-radius:12px;background:#18181B;color:#fff;font:600 14.5px/1.45 "Noto Sans TC",sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.35)}'
 +'#psh-toast.on{display:flex}#psh-toast.err{background:#7F1D1D}#psh-toast button{flex:none;font:700 13.5px "Noto Sans TC",sans-serif;padding:6px 12px;border-radius:99px;border:1px solid #fff;background:transparent;color:#fff;cursor:pointer}'
@@ -151,18 +152,20 @@ function show(cvs,name,hint){ensureCss();if(!cvs.length)cvs=[cvs];var ov=documen
  var n=cvs.length;
  ov.innerHTML='<div class="pb"><div class="pbar"><b>'+esc(name)+(n>1?'（共 '+n+' 張）':'')+'</b><button type="button" class="px" aria-label="關閉">✕</button></div>'
   +'<p class="hint">'+esc(hint||'手機：長按圖片選「拷貝」或「加入照片」；電腦：在圖片上按右鍵「複製圖片」。')+'</p>'
-  +(n>1?'<div class="pa"><button type="button" class="all">全部分享到 LINE（'+n+' 張）</button></div>':'')+'<div class="pl"></div></div>';
- var files=[],pl=ov.querySelector('.pl');
+  +(n>1?'<div class="pa"><button type="button" class="all" disabled>準備中…</button></div><p class="left" role="status"></p>':'')+'<div class="pl"></div></div>';
+ var files=[],pl=ov.querySelector('.pl'),lf=ov.querySelector('.left'),sent=[],okN=0;
+ function left(){if(!lf)return;var r=[];for(var i=0;i<n;i++)if(!sent[i])r.push(i+1);lf.className=r.length?'left':'left ok';lf.textContent=!r.length?'全部 '+n+' 張都複製了':(r.length===n?'':'還沒複製：第 '+r.join('、')+' 張');}
  cvs.forEach(function(cv,i){var fn=name+(n>1?'_'+(i+1):'')+'.png',url=cv.toDataURL('image/png');/* data: 網址，站內浮水印腳本不會蓋章 */
   var fig=document.createElement('figure');fig.style.margin='12px 0 18px';
   fig.innerHTML=(n>1?'<b style="display:block;margin:0 0 6px;color:#18181B">第 '+(i+1)+' 張</b>':'')+'<img alt="'+esc(fn)+'" src="'+url+'"><div class="pa"><button type="button" class="cp">複製這張</button><button type="button" class="s2 sh">分享</button><a class="s2" download="'+esc(fn)+'" href="'+url+'">下載</a></div><p class="msg" style="font-size:13.5px;margin:6px 0 0"></p>';
   pl.appendChild(fig);var msg=fig.querySelector('.msg');
   var bp=new Promise(function(res){cv.toBlob(res,'image/png');});
-  bp.then(function(b){var f=null;try{f=new File([b],fn,{type:'image/png'});}catch(e){}files[i]=f;var sb=fig.querySelector('.sh');
+  bp.then(function(b){var f=null;try{f=new File([b],fn,{type:'image/png'});}catch(e){}files[i]=f;okN++;if(okN===n)ready();var sb=fig.querySelector('.sh');
    if(!(f&&navigator.canShare&&navigator.canShare({files:[f]})))sb.style.display='none';else sb.addEventListener('click',function(){navigator.share({files:[f],title:fn}).catch(function(){});});});
-  fig.querySelector('.cp').addEventListener('click',function(){if(navigator.clipboard&&window.ClipboardItem){try{navigator.clipboard.write([new ClipboardItem({'image/png':bp})]).then(function(){msg.textContent='已複製第 '+(i+1)+' 張，到 LINE 貼上';msg.style.color='#16A34A';},function(){msg.textContent='不能直接複製：請長按圖片選「拷貝」';msg.style.color='#DC2626';});return;}catch(e){}}msg.textContent='不能直接複製：請長按圖片選「拷貝」';msg.style.color='#DC2626';});});
- var ab=ov.querySelector('.all');if(ab)ab.addEventListener('click',function(){var fs=files.filter(Boolean);
-  if(fs.length&&navigator.canShare&&navigator.canShare({files:fs}))navigator.share({files:fs,title:name}).catch(function(){});else ab.textContent='這台裝置不能一次分享多張，請一張一張複製';});
+  fig.querySelector('.cp').addEventListener('click',function(){if(navigator.clipboard&&window.ClipboardItem){try{navigator.clipboard.write([new ClipboardItem({'image/png':bp})]).then(function(){sent[i]=1;left();msg.textContent='已複製第 '+(i+1)+' 張，到 LINE 貼上';msg.style.color='#16A34A';},function(){msg.textContent='不能直接複製：請長按圖片選「拷貝」';msg.style.color='#DC2626';});return;}catch(e){}}msg.textContent='不能直接複製：請長按圖片選「拷貝」';msg.style.color='#DC2626';});});
+ function ready(){var ab=ov.querySelector('.all');if(!ab)return;var fs=files.filter(Boolean),can=fs.length===n&&navigator.canShare&&navigator.canShare({files:fs});
+  if(!can){ab.parentNode.style.display='none';lf.textContent='這台裝置不能一次傳 '+n+' 張，請把下面 '+n+' 張都複製或下載。';return;}
+  ab.disabled=false;ab.textContent='全部 '+n+' 張一起傳到 LINE';ab.addEventListener('click',function(){navigator.share({files:fs,title:name}).catch(function(e){if(e&&e.name!=='AbortError'){lf.className='left';lf.textContent='沒有傳成功，請把下面 '+n+' 張都複製或下載。';}});});}
  ov.classList.add('on');ov.scrollTop=0;}
 var tt=0;
 function toast(msg,err){ensureCss();var t=document.getElementById('psh-toast');
@@ -172,10 +175,10 @@ function toast(msg,err){ensureCss();var t=document.getElementById('psh-toast');
 /* 一鍵複製：一定要在按下去的當下呼叫 clipboard.write（內容晚一點才好也可以） */
 function copy(make,name,btn){
  if(btn){btn.disabled=true;}var cvp=fontsReady().then(make).then(function(sp){var cvs=draw(sp);lastCv=cvs;lastName=name;return cvs;});
- var bp=cvp.then(function(cvs){return new Promise(function(res){cvs[0].toBlob(res,'image/png');});});
+ var bp=cvp.then(function(cvs){/*r515*/if(cvs.length>1)throw new Error('multi');return new Promise(function(res){cvs[0].toBlob(res,'image/png');});});
  function done(){if(btn)btn.disabled=false;}
- function fail(){cvp.then(function(cvs){done();show(cvs,name,'這個瀏覽器不讓網頁直接複製圖片：手機請長按圖片選「拷貝」，電腦請在圖片上按右鍵「複製圖片」。');}).catch(function(e){done();toast('產生圖片失敗：'+e.message,1);});}
- function ok(){cvp.then(function(cvs){done();if(cvs.length>1)show(cvs,name,'共 '+cvs.length+' 張，第 1 張已複製。按「全部分享到 LINE」一次傳完。');else toast('已複製圖片，到 LINE 直接貼上');});}
+ function fail(){cvp.then(function(cvs){done();if(cvs.length>1){show(cvs,name,'一共 '+cvs.length+' 張，要全部傳才完整，少一張就少一段活動。');return;}show(cvs,name,'這個瀏覽器不讓網頁直接複製圖片：手機請長按圖片選「拷貝」，電腦請在圖片上按右鍵「複製圖片」。');}).catch(function(e){done();toast('產生圖片失敗：'+e.message,1);});}
+ function ok(){cvp.then(function(cvs){done();toast('已複製圖片，到 LINE 直接貼上');});}
  if(navigator.clipboard&&window.ClipboardItem){try{navigator.clipboard.write([new ClipboardItem({'image/png':bp})]).then(ok,fail);return;}catch(e){}}
  fail();}
 /* ---------- 從畫面讀內容 ---------- */
@@ -195,7 +198,7 @@ function giftRows(tile){return [].map.call(tile.querySelectorAll(':scope > ol > 
 function prods(tile){return [].map.call(tile.querySelectorAll('.gpl .gp'),function(a){var s=a.querySelector('span'),im=a.querySelector('img');return {t:txt(s||a),u:im?(im.currentSrc||im.src):''};});}
 function tileBlocks(tile,gift,withDiff,full){var tt=tileTitle(tile),B=[],sub=txt(tile.querySelector('.tile-h p'));
  B.push({gh:tt.t+(tt.tags.length?'（'+tt.tags.map(function(t){return t==='新'?'本月新增':(t==='改'?'和上月不同':t);}).join('、')+'）':''),ghs:sub,ghc:tt.tags.indexOf('新')>=0?NEW:(tt.tags.indexOf('改')>=0?CHG:ACC)});
- if(gift){var pl=prods(tile);B.push({rows:giftRows(tile)});/*r472 金額在前；「只看金額」時不放商品；整頁很多組時，超過 6 支只寫支數*/if(pl.length&&!tile.classList.contains('folded')){if(tile.__many&&pl.length>6)B.push({note:'適用商品 '+pl.length+' 支（單組按「複製」看全部）',ims:/*r489*/pl.filter(function(q){return q.u;}).slice(0,3)});else B.push({h:'適用商品',list:pl});}
+ if(gift){var pl=prods(tile);B.push({rows:giftRows(tile)});/*r472 金額在前；「只看金額」時不放商品；整頁很多組時，超過 6 支只寫支數*/if(pl.length&&((document.getElementById('fold-gift')||{getAttribute:function(){}}).getAttribute('aria-pressed')!=='true')){if(tile.__many&&pl.length>6)B.push({note:'適用商品 '+pl.length+' 支（單組按「複製」看全部）',ims:/*r489*/pl.filter(function(q){return q.u;}).slice(0,3)});else B.push({h:'適用商品',list:pl});}
   var gd=tile.querySelector('.diff');if(withDiff&&gd&&txt(gd)){var gc=gd.cloneNode(true);[].forEach.call(gc.querySelectorAll('b'),function(e){e.textContent=e.textContent+' ';e.insertAdjacentText('beforebegin','\u3000');});B.push({note:txt(gc).replace(/：\s*/,'：')});}}
  else{var rows=[].filter.call(tile.querySelectorAll(':scope > ol > li'),function(li){return !li.classList.contains('psh-hide');}).map(function(li){return liRow(li,withDiff);});B.push({rows:rows,bold:false});}
  return B;}
@@ -223,6 +226,7 @@ function sectionSpec(host){var gift=isGift(host),m=modeOf(host),q=qOf(host),head
  var nItems=0;tiles.forEach(function(t){nItems+=gift?1:[].filter.call(t.querySelectorAll(':scope > ol > li'),function(li){return !li.classList.contains('psh-hide');}).length;});
  sp.chips.push([gift?tiles.length+' 組':nItems+' 項',ACC,'#FFF7ED']);
  if(q)sp.chips.push(['搜尋：'+q,INK2]);
+ if(gift&&/滿數量可累贈/.test((document.querySelector('#view-gift .sheet-note')||{}).textContent||''))sp.blocks.push({gh:'先看規則',ghs:'',ghc:INK2},{note:'買幾件就送：可以累贈（買 2 件就送 2 次）。滿金額就送：不累贈，只送一次。同一支酒有好幾個門檻，只能選一個，有標「可重複贈」的除外。',nc:INK,nbg:SURF2});
  if(withDiff)sp.chips.push(['附上個月對照',CHG,'#FFEDD5']);
  if(!tiles.length)sp.blocks.push({note:'目前的篩選條件下沒有項目。',nc:INK2,nbg:SURF2});
  tiles.forEach(function(t){t.__many=gift&&tiles.length>20;sp.blocks=sp.blocks.concat(tileBlocks(t,gift,withDiff));t.__many=0;});
