@@ -1,5 +1,5 @@
 /* r56→r229：頁面先抓網路最新版（3 秒沒回應才用手機存的版本）；圖片字型快取跨版本保留 */
-const V = 'v2026-10-15-r511';
+const V = 'v2026-10-15-r512';
 const P = self.registration.scope + '|';
 const CORE = ['./', './index.html', './img/brand/hero.webp', './icon-192.png'];
 self.addEventListener('install', e => {
@@ -27,6 +27,15 @@ self.addEventListener('fetch', e => {
       e.waitUntil(net.catch(() => {}));
       const late = new Promise(ok => setTimeout(() => ok(null), 3000));
       return Promise.race([net.catch(() => null), late]).then(res => (res && res.ok) ? res : m.clone());
+    })));
+    return;
+  }
+  if (u.origin === scope.origin && /\.(js|json|css)$/.test(u.pathname) && !u.searchParams.get('v')) { /*r512fresh*/
+    e.respondWith(caches.open(P + 'rt').then(c => c.match(r).then(m => {
+      const net = fetch(new Request(r.url, {cache: 'no-cache', credentials: 'same-origin'})).then(res => { if (res.ok) c.put(r, res.clone()).catch(() => {}); return res; });
+      if (!m) return net;
+      e.waitUntil(net.catch(() => {}));
+      return Promise.race([net.catch(() => null), new Promise(ok => setTimeout(() => ok(null), 2500))]).then(res => (res && res.ok) ? res : m);
     })));
     return;
   }
