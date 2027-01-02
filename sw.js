@@ -1,5 +1,5 @@
 /* r56→r229：頁面先抓網路最新版（3 秒沒回應才用手機存的版本）；圖片字型快取跨版本保留 */
-const V = 'v2026-10-15-r512';
+const V = 'v2026-10-15-r513';
 const P = self.registration.scope + '|';
 const CORE = ['./', './index.html', './img/brand/hero.webp', './icon-192.png'];
 self.addEventListener('install', e => {
@@ -25,7 +25,7 @@ self.addEventListener('fetch', e => {
       });
       if (!m) return net.catch(() => caches.match('./index.html').then(x => x || caches.match('./')));
       e.waitUntil(net.catch(() => {}));
-      const late = new Promise(ok => setTimeout(() => ok(null), 3000));
+      const late = new Promise(ok => setTimeout(() => ok(null), 1500));
       return Promise.race([net.catch(() => null), late]).then(res => (res && res.ok) ? res : m.clone());
     })));
     return;
